@@ -1,0 +1,23 @@
+name: Build and Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+
+env:
+  AWS_REGION: ap-south-1
+  ECR_REPOSITORY: django-aws-production
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Later you will configure AWS OIDC and add:
+      # 1. Authenticate with AWS
+      # 2. Login to ECR
+      # 3. Build image
+      # 4. Push image to ECR
+      # 5. Update ECS task definition
+      # 6. Deploy ECS service
